@@ -1,6 +1,7 @@
 package com.estets.meetingwindow.data
 
 import android.content.Context
+import androidx.core.content.edit
 import com.estets.meetingwindow.core.AppSettings
 import com.estets.meetingwindow.core.City
 import com.estets.meetingwindow.core.CityCodec
@@ -13,7 +14,7 @@ class Store(context: Context) {
     fun loadCities(): List<City>? = prefs.getString(KEY_CITIES, null)?.let { CityCodec.decode(it) }
 
     fun saveCities(cities: List<City>) {
-        prefs.edit().putString(KEY_CITIES, CityCodec.encode(cities)).apply()
+        prefs.edit { putString(KEY_CITIES, CityCodec.encode(cities)) }
     }
 
     fun loadSettings(): AppSettings {
@@ -26,11 +27,11 @@ class Store(context: Context) {
     }
 
     fun saveSettings(settings: AppSettings) {
-        prefs.edit()
-            .putInt(KEY_WORK_START, settings.workStart)
-            .putInt(KEY_WORK_END, settings.workEnd)
-            .putBoolean(KEY_24H, settings.use24Hour)
-            .apply()
+        prefs.edit {
+            putInt(KEY_WORK_START, settings.workStart)
+            putInt(KEY_WORK_END, settings.workEnd)
+            putBoolean(KEY_24H, settings.use24Hour)
+        }
     }
 
     private companion object {

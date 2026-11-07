@@ -45,3 +45,12 @@ Android version is 8.0 (API 26).
 
 The GitHub Actions workflow in `.github/workflows/android.yml` runs the tests
 and uploads a debug APK on every push.
+
+## Screenshots
+
+Rendered by the Robolectric test in `app/src/test` (run `./gradlew :app:testDebugUnitTest`;
+PNGs land in `app/build/screenshots`).
+
+| Main | Edit mode | Add a city | Settings |
+| --- | --- | --- | --- |
+| ![Main](docs/screenshots/main.png) | ![Edit](docs/screenshots/edit.png) | ![Add city](docs/screenshots/add_city.png) | ![Settings](docs/screenshots/settings.png) |
