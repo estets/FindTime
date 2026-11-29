@@ -13,3 +13,4 @@ captures/
 *.jks
 keystore.properties
 !gradle/wrapper/gradle-wrapper.jar
+release/
